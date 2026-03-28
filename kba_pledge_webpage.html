@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBS KBA 2026-2027 | Our Pledge</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --columbia-blue: #B9D9EB;
+  --columbia-navy: #002B5C;
+  --columbia-dark: #001A3A;
+  --columbia-sky: #75AADB;
+  --columbia-light: #E8F2FA;
+  --columbia-accent: #4A90D9;
+  --white: #FFFFFF;
+  --off-white: #F7FAFC;
+  --warm-gray: #6B7280;
+  --light-border: rgba(0,43,92,0.08);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--columbia-navy);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(165deg, var(--columbia-dark) 0%, var(--columbia-navy) 40%, var(--columbia-accent) 100%);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 20%, rgba(185,217,235,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 80%, rgba(74,144,217,0.1) 0%, transparent 50%);
+}
+
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: repeating-linear-gradient(90deg, var(--white) 0px, var(--white) 1px, transparent 1px, transparent 80px),
+                     repeating-linear-gradient(0deg, var(--white) 0px, var(--white) 1px, transparent 1px, transparent 80px);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 2rem;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 0.5rem 1.6rem;
+  border: 1px solid rgba(185,217,235,0.3);
+  border-radius: 100px;
+  color: var(--columbia-blue);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+  backdrop-filter: blur(10px);
+  background: rgba(185,217,235,0.05);
+  animation: fadeInDown 0.8s ease-out;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.hero h1 span {
+  display: block;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--columbia-blue);
+  font-size: 0.55em;
+  margin-top: 0.3em;
+}
+
+.hero-year {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.1rem;
+  color: rgba(185,217,235,0.6);
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  margin-top: 1.5rem;
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(185,217,235,0.4);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+.scroll-indicator::after {
+  content: '';
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(185,217,235,0.4), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+.section {
+  padding: 6rem 2rem;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--columbia-accent);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  text-align: center;
+  color: var(--columbia-navy);
+  margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--warm-gray);
+  font-size: 1.05rem;
+  max-width: 600px;
+  margin: 0 auto 4rem;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.team-card {
+  text-align: center;
+  position: relative;
+  cursor: pointer;
+}
+
+.team-card .photo-wrapper {
+  position: relative;
+  width: 220px;
+  height: 280px;
+  margin: 0 auto 1.8rem;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,43,92,0.12);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.team-card:hover .photo-wrapper {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 80px rgba(0,43,92,0.18);
+}
+
+.team-card .photo-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.team-card .photo-wrapper::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(0,43,92,0.15), transparent);
+  pointer-events: none;
+}
+
+.team-card .photo-wrapper .click-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,43,92,0.5);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+  border-radius: 12px;
+}
+
+.team-card:hover .photo-wrapper .click-hint {
+  opacity: 1;
+}
+
+.click-hint span {
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  padding: 0.5rem 1.2rem;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 100px;
+  backdrop-filter: blur(4px);
+}
+
+.team-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: var(--columbia-navy);
+}
+
+.team-card .role {
+  font-size: 0.85rem;
+  color: var(--columbia-accent);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.team-card .year {
+  font-size: 0.78rem;
+  color: var(--warm-gray);
+  font-weight: 300;
+  margin-top: 0.2rem;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,27,58,0.6);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+  padding: 2rem;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  background: var(--white);
+  border-radius: 20px;
+  max-width: 520px;
+  width: 100%;
+  overflow: hidden;
+  transform: translateY(30px) scale(0.96);
+  transition: transform 0.35s ease;
+  box-shadow: 0 40px 120px rgba(0,27,58,0.25);
+}
+
+.modal-overlay.active .modal {
+  transform: translateY(0) scale(1);
+}
+
+.modal-header {
+  position: relative;
+  background: linear-gradient(135deg, var(--columbia-navy), var(--columbia-accent));
+  padding: 2.5rem 2.5rem 4rem;
+  text-align: center;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.1);
+  color: var(--white);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.modal-close:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+.modal-photo {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 4px solid rgba(255,255,255,0.3);
+  margin-bottom: 1rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+
+.modal-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.2rem;
+}
+
+.modal-header .modal-role {
+  color: var(--columbia-blue);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.modal-body {
+  padding: 2rem 2.5rem 2.5rem;
+}
+
+.resume-section {
+  margin-bottom: 1.8rem;
+}
+
+.resume-section:last-child {
+  margin-bottom: 0;
+}
+
+.resume-section-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--columbia-accent);
+  margin-bottom: 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.resume-section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--light-border);
+}
+
+.resume-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.45rem 0;
+}
+
+.resume-item .org {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--columbia-navy);
+}
+
+.resume-item .period {
+  font-size: 0.8rem;
+  color: var(--warm-gray);
+  font-weight: 300;
+  white-space: nowrap;
+  margin-left: 1rem;
+}
+
+.resume-quote {
+  background: var(--columbia-light);
+  border-radius: 10px;
+  padding: 1.2rem 1.4rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--columbia-navy);
+  font-style: italic;
+  font-weight: 300;
+  position: relative;
+}
+
+.resume-quote::before {
+  content: '\201C';
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: var(--columbia-accent);
+  opacity: 0.3;
+  position: absolute;
+  top: -0.2rem;
+  left: 0.8rem;
+  line-height: 1;
+}
+
+.resume-placeholder {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--warm-gray);
+  font-size: 0.9rem;
+  font-weight: 300;
+  font-style: italic;
+}
+
+.group-photo-section {
+  position: relative;
+  padding: 0 2rem;
+  margin: 2rem auto 0;
+  max-width: 1100px;
+}
+
+.group-photo-wrapper {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,43,92,0.15);
+}
+
+.group-photo-wrapper img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+}
+
+.group-photo-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,27,58,0.5) 0%, transparent 50%);
+}
+
+.group-photo-caption {
+  position: absolute;
+  bottom: 2rem;
+  left: 2.5rem;
+  z-index: 2;
+  color: var(--white);
+}
+
+.group-photo-caption h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.group-photo-caption p {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  font-weight: 300;
+}
+
+.pledges-section {
+  background: var(--off-white);
+  padding: 6rem 2rem;
+}
+
+.pledges-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+  max-width: 1060px;
+  margin: 0 auto;
+}
+
+.pledge-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2.5rem;
+  position: relative;
+  border: 1px solid var(--light-border);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pledge-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,43,92,0.08);
+}
+
+.pledge-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--columbia-light), var(--columbia-blue));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.pledge-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--columbia-navy);
+  margin-bottom: 0.3rem;
+}
+
+.pledge-freq {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--columbia-accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+
+.pledge-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.pledge-card ul li {
+  position: relative;
+  padding-left: 1.4rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #374151;
+  font-weight: 300;
+}
+
+.pledge-card ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--columbia-accent);
+  opacity: 0.5;
+}
+
+.footer {
+  background: var(--columbia-dark);
+  padding: 3.5rem 2rem;
+  text-align: center;
+  color: rgba(185,217,235,0.5);
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+
+.footer p {
+  font-size: 0.85rem;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50% { opacity: 0.8; transform: scaleY(1.2); }
+}
+
+@media (max-width: 768px) {
+  .team-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .pledges-grid { grid-template-columns: 1fr; }
+  .group-photo-wrapper img { height: 280px; }
+  .section { padding: 4rem 1.5rem; }
+  .pledges-section { padding: 4rem 1.5rem; }
+  .modal-body { padding: 1.5rem; }
+  .modal-header { padding: 2rem 1.5rem 3rem; }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .team-grid { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .team-card .photo-wrapper { width: 180px; height: 230px; }
+}
+</style>
+</head>
+<body>
+  <section class="hero">
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Columbia Business School</div>
+      <h1>KBA<span>Korean Business Association</span></h1>
+      <div class="hero-year">2 0 2 6 &mdash; 2 0 2 7 &ensp; P L E D G E S</div>
+    </div>
+    <div class="scroll-indicator">Scroll</div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">Leadership</div>
+    <div class="section-title">Meet Our Candidates</div>
+    <div class="section-subtitle">With our vision and passion, we will take the CBS Korean community to the next level.</div>
+    <div class="team-grid" id="teamGrid"></div>
+  </section>
+
+  <section class="group-photo-section">
+    <div class="group-photo-wrapper">
+      <img id="groupPhoto" alt="KBA team group photo" />
+      <div class="group-photo-caption">
+        <h3>Our Team</h3>
+        <p>Building a safe and brave community, and a bridge to Korea.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pledges-section">
+    <div class="section-label">Our Pledges</div>
+    <div class="section-title">What We Will Deliver</div>
+    <div class="section-subtitle">We will not only propose these initiatives. We will consistently deliver on them.</div>
+    <div class="pledges-grid">
+      <div class="pledge-card">
+        <div class="pledge-icon">🤝</div>
+        <h3>Networking Events</h3>
+        <div class="pledge-freq">2x / month</div>
+        <ul>
+          <li>Dinner pods and intimate social mixers</li>
+          <li>Casual gatherings that deepen connections across class years</li>
+          <li>Career-oriented events to expand support and opportunity</li>
+        </ul>
+      </div>
+      <div class="pledge-card">
+        <div class="pledge-icon">🇰🇷</div>
+        <h3>Korean Culture Series</h3>
+        <div class="pledge-freq">6x / year</div>
+        <ul>
+          <li>Signature events introducing Korean culture to the broader CBS community</li>
+          <li>Programs designed for both Korean and non-Korean students</li>
+          <li>Experiences that make KBA more open, visible, and welcoming</li>
+        </ul>
+      </div>
+      <div class="pledge-card">
+        <div class="pledge-icon">🏢</div>
+        <h3>Corporate Engagement</h3>
+        <div class="pledge-freq">Multiple times / year</div>
+        <ul>
+          <li>Company visits and speaker sessions with Korean industry leaders</li>
+          <li>Opportunities to connect classroom learning with real-world insight</li>
+          <li>Stronger exposure to Korean business across industries</li>
+        </ul>
+      </div>
+      <div class="pledge-card">
+        <div class="pledge-icon">🚀</div>
+        <h3>Career Accelerator</h3>
+        <div class="pledge-freq">Ongoing</div>
+        <ul>
+          <li>Structured support for recruiting, mentorship, and career development</li>
+          <li>Practical guidance for both U.S. and Korea career paths</li>
+          <li>A stronger alumni and second-year support network</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <div class="modal-header">
+        <button class="modal-close" onclick="closeModal(event)" aria-label="Close modal">×</button>
+        <img class="modal-photo" id="modalPhoto" alt="Candidate photo" />
+        <h2 id="modalName"></h2>
+        <div class="modal-role" id="modalRole"></div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo">CBS KBA 2026–2027</div>
+    <p>Our pledge to the Columbia Business School community.</p>
+  </footer>
+
+<script>
+const people = [
+  {
+    name: 'Candidate 1',
+    role: 'President Candidate',
+    year: 'J-Term 2027',
+    photo: '',
+    sections: [
+      { label: 'Experience', items: [['Add your experience here', 'Year']] },
+      { label: 'Message', quote: 'Replace this with the candidate’s message or bio.' }
+    ]
+  },
+  {
+    name: 'Candidate 2',
+    role: 'Vice President Candidate',
+    year: 'J-Term 2027',
+    photo: '',
+    sections: [
+      { label: 'Experience', items: [['Add your experience here', 'Year']] },
+      { label: 'Message', quote: 'Replace this with the candidate’s message or bio.' }
+    ]
+  },
+  {
+    name: 'Candidate 3',
+    role: 'Vice President Candidate',
+    year: 'J-Term 2027',
+    photo: '',
+    sections: [
+      { label: 'Experience', items: [['Add your experience here', 'Year']] },
+      { label: 'Message', quote: 'Replace this with the candidate’s message or bio.' }
+    ]
+  }
+];
+
+function renderTeam() {
+  const teamGrid = document.getElementById('teamGrid');
+  teamGrid.innerHTML = people.map((person, index) => `
+    <div class="team-card" onclick="openModal(${index})">
+      <div class="photo-wrapper">
+        <img src="${person.photo || 'https://via.placeholder.com/440x560?text=Photo'}" alt="${person.name}" />
+        <div class="click-hint"><span>View Profile</span></div>
+      </div>
+      <h3>${person.name}</h3>
+      <div class="role">${person.role}</div>
+      <div class="year">${person.year}</div>
+    </div>
+  `).join('');
+}
+
+function renderSection(section) {
+  if (section.quote) {
+    return `
+      <div class="resume-section">
+        <div class="resume-section-label">${section.label}</div>
+        <div class="resume-quote">${section.quote}</div>
+      </div>
+    `;
+  }
+
+  if (section.items && section.items.length) {
+    return `
+      <div class="resume-section">
+        <div class="resume-section-label">${section.label}</div>
+        ${section.items.map(item => `
+          <div class="resume-item">
+            <div class="org">${item[0]}</div>
+            <div class="period">${item[1] || ''}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  return `
+    <div class="resume-section">
+      <div class="resume-section-label">${section.label}</div>
+      <div class="resume-placeholder">Content coming soon.</div>
+    </div>
+  `;
+}
+
+function openModal(index) {
+  const person = people[index];
+  document.getElementById('modalPhoto').src = person.photo || 'https://via.placeholder.com/220?text=Photo';
+  document.getElementById('modalName').textContent = person.name;
+  document.getElementById('modalRole').textContent = person.role;
+  document.getElementById('modalBody').innerHTML = person.sections.map(renderSection).join('');
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(event) {
+  if (event.target.id === 'modalOverlay' || event.target.classList.contains('modal-close')) {
+    document.getElementById('modalOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+}
+
+window.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    document.getElementById('modalOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+});
+
+document.getElementById('groupPhoto').src = 'https://via.placeholder.com/1200x420?text=Group+Photo';
+renderTeam();
+</script>
+</body>
+</html>
